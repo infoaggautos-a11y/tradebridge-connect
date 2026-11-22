@@ -1,7 +1,17 @@
+const getEnv = (key: string): string => {
+  if (typeof import.meta !== 'undefined' && (import.meta as any).env?.[key]) {
+    return (import.meta as any).env[key];
+  }
+  if (typeof process !== 'undefined' && process.env?.[key]) {
+    return process.env[key] || '';
+  }
+  return '';
+};
+
 export const companyConfig = {
   name: 'Interconsult DI Okorokwo Nkiruka',
   businessType: 'Sole Proprietor',
-  registrationNumber: process.env.COMPANY_REG_NUMBER || '',
+  registrationNumber: getEnv('COMPANY_REG_NUMBER'),
   address: 'Nigeria',
   email: 'info@floodgateautomation.com',
   
@@ -21,15 +31,15 @@ export const companyConfig = {
   },
 
   stripe: {
-    secretKey: process.env.STRIPE_SECRET_KEY || '',
-    publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || '',
-    webhookSecret: process.env.STRIPE_WEBHOOK_SECRET || '',
+    secretKey: getEnv('STRIPE_SECRET_KEY'),
+    publishableKey: getEnv('STRIPE_PUBLISHABLE_KEY'),
+    webhookSecret: getEnv('STRIPE_WEBHOOK_SECRET'),
   },
 
   paystack: {
-    secretKey: process.env.PAYSTACK_SECRET_KEY || '',
-    publicKey: process.env.PAYSTACK_PUBLIC_KEY || '',
-    webhookSecret: process.env.PAYSTACK_WEBHOOK_SECRET || '',
+    secretKey: getEnv('PAYSTACK_SECRET_KEY'),
+    publicKey: getEnv('PAYSTACK_PUBLIC_KEY'),
+    webhookSecret: getEnv('PAYSTACK_WEBHOOK_SECRET'),
   },
 
   commission: {

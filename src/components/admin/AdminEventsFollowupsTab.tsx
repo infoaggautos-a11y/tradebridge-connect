@@ -28,7 +28,7 @@ export default function AdminEventsFollowupsTab() {
     attendeeName: '',
     attendeeEmail: '',
     company: '',
-    eventId: 'e0',
+    eventId: 'e-cocoa-brussels-2026',
     eventTitle: '',
     dealValue: '',
     dealCurrency: 'USD',
@@ -113,7 +113,7 @@ export default function AdminEventsFollowupsTab() {
     try {
       const created = await postEventDealFollowupService.createPostEventFollowup({
         registrationId: '',
-        eventId: createForm.eventId.trim() || 'e0',
+        eventId: createForm.eventId.trim() || 'e-cocoa-brussels-2026',
         eventTitle: createForm.eventTitle.trim(),
         dealValue: Number(createForm.dealValue) || 0,
         dealCurrency: createForm.dealCurrency.trim() || 'USD',
@@ -133,7 +133,7 @@ export default function AdminEventsFollowupsTab() {
         attendeeName: '',
         attendeeEmail: '',
         company: '',
-        eventId: 'e0',
+        eventId: 'e-cocoa-brussels-2026',
         eventTitle: '',
         dealValue: '',
         dealCurrency: 'USD',
